@@ -216,20 +216,8 @@ a.lnk{display:block;padding:10px 12px;border:1px solid var(--line);border-radius
 <div class="kdrop" id="kdrop"></div>
 <script>
 
-var messages={
-  LUMENA:`Привет, Лаур!
-
-Сначала я бы хотел тебя поздравить с прошедшим днём рождения. Ты очень хороший мастер и замечательный человек. Я знаю, что тебя ждёт только успех и много-много денежек, а все твои планы и мечты обязательно сбудутся.
-
-Спасибо тебе за безграничную помощь. Ты вытащила меня из глубокого самобичевания, и я действительно рад, что у меня есть такой человек, как ты. Нужно было написать это раньше, я понимаю, и очень хочу извиниться за то, что не сделал этого раньше и, в принципе, пропал. Я даже не хочу как-то оправдываться.
-
-Я постараюсь прийти в какое-то стабильное состояние и возобновить общение, конечно, если это кому-то ещё будет нужно. Скорее всего, ты будешь читать это в очень странном формате — захотелось немного заморочиться.
-
-В общем, я не прощаюсь, а говорю: до встречи. Ещё раз спасибо, что есть на свете такой прекрасный человек.`,
-  KEDRAX:'Текст 2',
-  MISTIK:'Текст 3',
-  ORBITA:'Текст 4'
-};
+var _messageData='eyJMVU1FTkEiOiLQn9GA0LjQstC10YIsINCb0LDRg9GAIVxuXG7QodC90LDRh9Cw0LvQsCDRjyDQsdGLINGF0L7RgtC10Lsg0YLQtdCx0Y8g0L/QvtC30LTRgNCw0LLQuNGC0Ywg0YEg0L/RgNC+0YjQtdC00YjQuNC8INC00L3RkdC8INGA0L7QttC00LXQvdC40Y8uINCi0Ysg0L7Rh9C10L3RjCDRhdC+0YDQvtGI0LjQuSDQvNCw0YHRgtC10YAg0Lgg0LfQsNC80LXRh9Cw0YLQtdC70YzQvdGL0Lkg0YfQtdC70L7QstC10LouINCvINC30L3QsNGOLCDRh9GC0L4g0YLQtdCx0Y8g0LbQtNGR0YIg0YLQvtC70YzQutC+INGD0YHQv9C10YUg0Lgg0LzQvdC+0LPQvi3QvNC90L7Qs9C+INC00LXQvdC10LbQtdC6LCDQsCDQstGB0LUg0YLQstC+0Lgg0L/Qu9Cw0L3RiyDQuCDQvNC10YfRgtGLINC+0LHRj9C30LDRgtC10LvRjNC90L4g0YHQsdGD0LTRg9GC0YHRjy5cblxu0KHQv9Cw0YHQuNCx0L4g0YLQtdCx0LUg0LfQsCDQsdC10LfQs9GA0LDQvdC40YfQvdGD0Y4g0L/QvtC80L7RidGMLiDQotGLINCy0YvRgtCw0YnQuNC70LAg0LzQtdC90Y8g0LjQtyDQs9C70YPQsdC+0LrQvtCz0L4g0YHQsNC80L7QsdC40YfQtdCy0LDQvdC40Y8sINC4INGPINC00LXQudGB0YLQstC40YLQtdC70YzQvdC+INGA0LDQtCwg0YfRgtC+INGDINC80LXQvdGPINC10YHRgtGMINGC0LDQutC+0Lkg0YfQtdC70L7QstC10LosINC60LDQuiDRgtGLLiDQndGD0LbQvdC+INCx0YvQu9C+INC90LDQv9C40YHQsNGC0Ywg0Y3RgtC+INGA0LDQvdGM0YjQtSwg0Y8g0L/QvtC90LjQvNCw0Y4sINC4INC+0YfQtdC90Ywg0YXQvtGH0YMg0LjQt9Cy0LjQvdC40YLRjNGB0Y8g0LfQsCDRgtC+LCDRh9GC0L4g0L3QtSDRgdC00LXQu9Cw0Lsg0Y3RgtC+0LPQviDRgNCw0L3RjNGI0LUg0LgsINCyINC/0YDQuNC90YbQuNC/0LUsINC/0YDQvtC/0LDQuy4g0K8g0LTQsNC20LUg0L3QtSDRhdC+0YfRgyDQutCw0Lot0YLQviDQvtC/0YDQsNCy0LTRi9Cy0LDRgtGM0YHRjy5cblxu0K8g0L/QvtGB0YLQsNGA0LDRjtGB0Ywg0L/RgNC40LnRgtC4INCyINC60LDQutC+0LUt0YLQviDRgdGC0LDQsdC40LvRjNC90L7QtSDRgdC+0YHRgtC+0Y/QvdC40LUg0Lgg0LLQvtC30L7QsdC90L7QstC40YLRjCDQvtCx0YnQtdC90LjQtSwg0LrQvtC90LXRh9C90L4sINC10YHQu9C4INGN0YLQviDQutC+0LzRgy3RgtC+INC10YnRkSDQsdGD0LTQtdGCINC90YPQttC90L4uINCh0LrQvtGA0LXQtSDQstGB0LXQs9C+LCDRgtGLINCx0YPQtNC10YjRjCDRh9C40YLQsNGC0Ywg0Y3RgtC+INCyINC+0YfQtdC90Ywg0YHRgtGA0LDQvdC90L7QvCDRhNC+0YDQvNCw0YLQtSDigJQg0LfQsNGF0L7RgtC10LvQvtGB0Ywg0L3QtdC80L3QvtCz0L4g0LfQsNC80L7RgNC+0YfQuNGC0YzRgdGPLlxuXG7QkiDQvtCx0YnQtdC8LCDRjyDQvdC1INC/0YDQvtGJ0LDRjtGB0YwsINCwINCz0L7QstC+0YDRjjog0LTQviDQstGB0YLRgNC10YfQuC4g0JXRidGRINGA0LDQtyDRgdC/0LDRgdC40LHQviwg0YfRgtC+INC10YHRgtGMINC90LAg0YHQstC10YLQtSDRgtCw0LrQvtC5INC/0YDQtdC60YDQsNGB0L3Ri9C5INGH0LXQu9C+0LLQtdC6LiIsIktFRFJBWCI6ItCi0LXQutGB0YIgMiIsIk1JU1RJSyI6ItCi0LXQutGB0YIgMyIsIk9SQklUQSI6ItCi0LXQutGB0YIgNCJ9';
+var messages=JSON.parse(decodeURIComponent(escape(atob(_messageData))));
 var keyInput=document.getElementById('messageKey');
 var openButton=document.getElementById('openMessage');
 var overlay=document.getElementById('messageOverlay');
