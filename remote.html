@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<script>
+(function(){
+  var t;
+  try{t=localStorage.getItem('theme')}catch(e){}
+  if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',t==='light'?'#ffffff':'#000000');
+})();
+</script>
+<title>6u6: удалённый доступ</title>
+<meta name="description" content="Скачать приложения для удалённого доступа: AnyDesk и RuDesktop для Windows, Android и iOS.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="6u6: удалённый доступ">
+<meta property="og:description" content="AnyDesk и RuDesktop для Windows, Android и iOS.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="6u6">
+<meta property="og:url" content="https://gh6u6.github.io/remote.html">
+<link rel="canonical" href="https://gh6u6.github.io/remote.html">
+<meta property="og:image" content="https://gh6u6.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>.item-body{grid-template-rows:1fr}.item-pad{opacity:1}.chev{display:none}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-40 -260 763 763%22%3E%3Crect x=%22-40%22 y=%22-260%22 width=%22763%22 height=%22763%22 rx=%22170%22 fill=%22%23000%22/%3E%3Cg fill=%22%23fff%22%3E%3Cg id=%22s%22%3E%3Crect x=%2238%22 y=%220%22 width=%22142%22 height=%2242%22 rx=%2221%22/%3E%3Crect x=%220%22 y=%2238%22 width=%2242%22 height=%2276%22 rx=%2221%22/%3E%3Crect x=%2240%22 y=%2290%22 width=%22136%22 height=%2242%22 rx=%2221%22/%3E%3Crect x=%220%22 y=%22124%22 width=%2242%22 height=%2281%22 rx=%2221%22/%3E%3Crect x=%22166%22 y=%22124%22 width=%2242%22 height=%2281%22 rx=%2221%22/%3E%3Crect x=%2236%22 y=%22201%22 width=%22144%22 height=%2242%22 rx=%2221%22/%3E%3C/g%3E%3Crect x=%22248%22 y=%2270%22 width=%2242%22 height=%22130%22 rx=%2221%22/%3E%3Crect x=%22380%22 y=%2270%22 width=%2242%22 height=%22130%22 rx=%2221%22/%3E%3Crect x=%22282%22 y=%22201%22 width=%22108%22 height=%2242%22 rx=%2221%22/%3E%3Cuse href=%22%23s%22 x=%22475%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* ===== Material Design 3: токены (как на главной) ===== */
+:root{
+  color-scheme:dark;
+  --md-surface:#000;
+  --md-surface-container:#151515;
+  --md-surface-container-high:#1f1f1f;
+  --md-surface-container-highest:#2a2a2a;
+  --md-on-surface:#fff;
+  --md-on-surface-variant:#b0b0b0;
+  --md-on-surface-subtle:#8a8a8a;
+  --md-primary:#fff;
+  --md-on-primary:#000;
+  --md-secondary-container:#232323;
+  --md-on-secondary-container:#fff;
+  --glow-color:rgba(255,255,255,.28);
+  --state-hover:.08;
+  --state-focus:.10;
+  --state-press:.08;
+  --shape-s:8px;
+  --shape-m:12px;
+  --shape-xl:28px;
+  --emphasized:cubic-bezier(.2,0,0,1);
+  --emphasized-decel:cubic-bezier(.05,.7,.1,1);
+  --standard:cubic-bezier(.2,0,0,1);
+  --acc:.4s;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --md-surface:#fff;
+  --md-surface-container:#eaeaea;
+  --md-surface-container-high:#e0e0e0;
+  --md-surface-container-highest:#d5d5d5;
+  --md-on-surface:#000;
+  --md-on-surface-variant:#4f4f4f;
+  --md-on-surface-subtle:#757575;
+  --md-primary:#000;
+  --md-on-primary:#fff;
+  --md-secondary-container:#dcdcdc;
+  --md-on-secondary-container:#000;
+  --glow-color:rgba(0,0,0,.18);
+}
+
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.item-head,.lede,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;height:100%;overflow:hidden;scroll-padding:16px;background:var(--md-surface)}
+body{
+  margin:0;position:fixed;inset:0;overflow:hidden;
+  background:var(--md-surface);color:var(--md-on-surface);
+  font-family:var(--font);
+  display:flex;justify-content:center;
+}
+main{
+  width:100%;max-width:440px;height:100%;
+  padding:max(clamp(16px,5vh,48px),env(safe-area-inset-top)) 16px max(32px,calc(env(safe-area-inset-bottom) + 16px));
+  display:flex;flex-direction:column;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+}
+main::-webkit-scrollbar{display:none}
+
+/* ===== появление ===== */
+.in{opacity:0;transform:translate3d(0,12px,0);will-change:transform,opacity;animation:in .5s var(--emphasized-decel) forwards;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes in{to{opacity:1;transform:translate3d(0,0,0)}}
+.in.done{animation:none;opacity:1;transform:none;will-change:auto}
+
+/* ===== state layer + ripple ===== */
+.state{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.state::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;pointer-events:none;transition:opacity .25s var(--standard)}
+@media (hover:hover) and (pointer:fine){.state:hover::before{opacity:var(--state-hover)}}
+.state:focus-visible::before{opacity:var(--state-focus)}
+.state:active::before{opacity:var(--state-press)}
+.state:focus-visible{outline:3px solid var(--md-primary);outline-offset:3px}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.10;transform:scale(0);will-change:transform,opacity;animation:ripple .7s var(--standard) forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* ===== верхняя строка: назад + заголовок ===== */
+.top{display:flex;align-items:center;gap:12px;flex:none;margin:0 0 clamp(14px,3vh,24px)}
+.back{
+  display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;
+  background:var(--md-secondary-container);color:var(--md-on-secondary-container);text-decoration:none;
+  touch-action:manipulation;transition:transform .2s var(--emphasized);
+}
+.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back:active{transform:scale(.94)}
+.top h1{margin:0;font-size:22px;font-weight:500;line-height:28px;letter-spacing:0}
+
+.lede{margin:0 12px clamp(14px,3.5vh,28px);font-size:15px;line-height:22px;letter-spacing:.1px;text-wrap:balance;color:var(--md-on-surface-variant)}
+
+/* ===== сгруппированный список ===== */
+.list{display:flex;flex-direction:column;gap:4px;transition:gap var(--acc) var(--emphasized)}
+.list.has-open{gap:8px}
+.list.has-open .item:not(.open){border-radius:var(--shape-xl)}
+.item{
+  background:var(--md-surface-container);overflow:hidden;
+  border-radius:var(--shape-s);
+  transition:background var(--acc) var(--emphasized),border-radius var(--acc) var(--emphasized);
+}
+.item:first-child{border-radius:var(--shape-xl) var(--shape-xl) var(--shape-s) var(--shape-s)}
+.item:last-child{border-radius:var(--shape-s) var(--shape-s) var(--shape-xl) var(--shape-xl)}
+.item.open{background:var(--md-surface-container-high);border-radius:var(--shape-xl)}
+
+.item-head{
+  all:unset;box-sizing:border-box;width:100%;
+  display:flex;align-items:center;gap:16px;
+  min-height:clamp(56px,8vh,68px);padding:8px 16px;cursor:pointer;
+  color:var(--md-on-surface);font-family:inherit;
+  position:relative;overflow:hidden;touch-action:manipulation;
+}
+.item-head:focus-visible{outline:3px solid var(--md-primary);outline-offset:-4px}
+.lead{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--md-surface-container-highest);display:grid;place-items:center;transition:background var(--acc) var(--emphasized),border-radius var(--acc) var(--emphasized)}
+.lead::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 16px var(--glow-color);opacity:0;pointer-events:none;transition:opacity var(--acc) var(--emphasized)}
+.item.open .lead{background:var(--md-primary);border-radius:var(--shape-m)}
+.item.open .lead::after{opacity:1}
+.lead svg{width:24px;height:24px;fill:none;stroke:var(--md-on-surface);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--acc) var(--emphasized)}
+.item.open .lead svg{stroke:var(--md-on-primary)}
+.txt{flex:1;min-width:0}
+.txt b{display:block;font-size:17px;font-weight:500;line-height:24px;letter-spacing:.1px}
+.txt span{display:block;font-size:15px;line-height:22px;letter-spacing:.1px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{flex:none;width:24px;height:24px;fill:none;stroke:var(--md-on-surface-variant);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--acc) var(--emphasized),stroke var(--acc) var(--emphasized)}
+.item.open .chev{transform:rotate(180deg);stroke:var(--md-on-surface)}
+
+.item-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--acc) var(--emphasized)}
+.item.open .item-body{grid-template-rows:1fr}
+.item-inner{overflow:hidden;min-height:0;contain:layout paint}
+.item-pad{padding:0 16px 16px;opacity:0;transition:opacity .2s var(--standard)}
+.item.open .item-pad{opacity:1;transition:opacity .3s var(--standard) .1s}
+
+/* ===== приложения и кнопки скачивания ===== */
+.app+.app{margin-top:16px}
+.app-name{margin:0 0 8px 4px;font-size:15px;font-weight:500;line-height:22px;letter-spacing:.1px;color:var(--md-on-surface-variant)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row.one{grid-template-columns:1fr}
+.dl{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:52px;padding:0 12px;border-radius:16px;
+  background:var(--md-surface-container-highest);color:var(--md-on-surface);
+  text-decoration:none;font-size:15px;line-height:22px;font-weight:500;letter-spacing:.1px;text-align:center;
+  touch-action:manipulation;transition:transform .2s var(--emphasized);
+}
+.dl svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl:active{transform:scale(.97)}
+/* ссылка ещё не добавлена */
+.dl[href="#"]{opacity:.45}
+
+@media (max-width:359px){
+  .item-head{gap:12px;padding:8px 12px}
+  .lead{width:40px;height:40px}
+  .item-pad{padding-left:12px;padding-right:12px}
+  .dl{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .in{animation:none;opacity:1;transform:none}
+  .back,.dl,.item,.item-body,.item-pad,.chev,.lead,.lead::after,.list,.state::before{transition:none!important}
+  .ripple{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top in" style="--i:0">
+    <a class="back state" href="index.html" aria-label="Назад на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1>Удалённый доступ</h1>
+  </div>
+  <p class="lede in" style="--i:1">Скачайте приложение для своей системы, и&nbsp;я&nbsp;смогу подключиться и&nbsp;помочь удалённо.</p>
+
+  <div class="list in" id="list" style="--i:2">
+
+    <section class="item" aria-labelledby="t1">
+      <button class="item-head state" type="button" aria-expanded="false" aria-controls="b1">
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
+        <span class="txt"><b id="t1">Windows</b><span>Компьютеры и ноутбуки</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+      </button>
+      <div class="item-body" id="b1" role="region" aria-labelledby="t1"><div class="item-inner"><div class="item-pad">
+        <div class="app">
+          <p class="app-name">AnyDesk</p>
+          <div class="row">
+            <a class="dl state" href="https://anydesk.com/ru/downloads/windows" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg><span>Сайт</span></a>
+            <!-- TODO: вставить ссылку на Яндекс Диск -->
+            <a class="dl state" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>Яндекс Диск</span></a>
+          </div>
+        </div>
+        <div class="app">
+          <p class="app-name">RuDesktop</p>
+          <div class="row">
+            <a class="dl state" href="https://rudesktop.ru/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg><span>Сайт</span></a>
+            <!-- TODO: вставить ссылку на Яндекс Диск -->
+            <a class="dl state" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>Яндекс Диск</span></a>
+          </div>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="item" aria-labelledby="t2">
+      <button class="item-head state" type="button" aria-expanded="false" aria-controls="b2">
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18V11a6 6 0 0 1 12 0v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 4.500 7.500 2.500M15 4.500l1.500-2"/><path d="M9.500 11h.01M14.500 11h.01"/></svg></span>
+        <span class="txt"><b id="t2">Android</b><span>Телефоны и планшеты</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+      </button>
+      <div class="item-body" id="b2" role="region" aria-labelledby="t2"><div class="item-inner"><div class="item-pad">
+        <div class="app">
+          <p class="app-name">AnyDesk</p>
+          <div class="row">
+            <a class="dl state" href="https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>Google Play</span></a>
+            <a class="dl state" href="https://www.rustore.ru/catalog/app/com.anydesk.anydeskandroid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>RuStore</span></a>
+          </div>
+        </div>
+        <div class="app">
+          <p class="app-name">RuDesktop</p>
+          <div class="row">
+            <!-- TODO: вставить ссылку на RuDesktop в Google Play -->
+            <a class="dl state" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>Google Play</span></a>
+            <!-- TODO: вставить ссылку на RuDesktop в RuStore -->
+            <a class="dl state" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>RuStore</span></a>
+          </div>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="item" aria-labelledby="t3">
+      <button class="item-head state" type="button" aria-expanded="false" aria-controls="b3">
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <span class="txt"><b id="t3">iOS</b><span>iPhone и iPad</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+      </button>
+      <div class="item-body" id="b3" role="region" aria-labelledby="t3"><div class="item-inner"><div class="item-pad">
+        <div class="app">
+          <p class="app-name">AnyDesk</p>
+          <div class="row one">
+            <a class="dl state" href="https://apps.apple.com/app/id1176131273" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><span>App Store</span></a>
+          </div>
+        </div>
+      </div></div></div>
+    </section>
+
+  </div>
+</main>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // после входной анимации снимаем слои (will-change)
+  document.querySelectorAll('.in').forEach(function(el){
+    if(reduce){el.classList.add('done');return}
+    el.addEventListener('animationend',function(e){
+      if(e.target===el)el.classList.add('done');
+    });
+  });
+
+  // ripple
+  if(!reduce){
+    document.querySelectorAll('.state').forEach(function(el){
+      el.addEventListener('pointerdown',function(e){
+        var r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,d=document.createElement('span');
+        d.className='ripple';
+        d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+        el.appendChild(d);
+        d.addEventListener('animationend',function(){d.remove()},{once:true});
+        setTimeout(function(){d.remove()},900);
+      });
+    });
+  }
+
+  // ссылки-заглушки (href="#") никуда не ведут
+  document.querySelectorAll('a[href="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault()});
+  });
+
+  // аккордеон
+  var list=document.getElementById('list'),items=list.querySelectorAll('.item');
+  items.forEach(function(it){
+    var h=it.querySelector('.item-head');
+    h.addEventListener('click',function(){
+      var open=!it.classList.contains('open');
+      list.classList.toggle('has-open',open);
+      items.forEach(function(t){
+        t.classList.remove('open');
+        t.querySelector('.item-head').setAttribute('aria-expanded','false');
+      });
+      if(open){
+        it.classList.add('open');h.setAttribute('aria-expanded','true');
+        setTimeout(function(){
+          var m=document.querySelector('main');
+          if(m.scrollHeight>m.clientHeight+1)it.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+        },440);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

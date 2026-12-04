@@ -15,10 +15,10 @@
 })();
 </script>
 <title>6u6: IT-поддержка и разработка</title>
-<meta name="description" content="IT-поддержка компьютеров и ноутбуков, обслуживание смартфонов, разработка сайтов, Telegram-ботов и Mini Apps. Пишите в Telegram или Max.">
+<meta name="description" content="IT-поддержка компьютеров и ноутбуков, обслуживание смартфонов, разработка сайтов, Telegram-ботов и Mini Apps. Пишите в Telegram или Max. Краснодар и удалённо.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="6u6: IT-поддержка и разработка">
-<meta property="og:description" content="IT-поддержка, смартфоны, сайты, боты и Mini Apps.">
+<meta property="og:title" content="6u6">
+<meta property="og:description" content="IT-поддержка, сайты, боты и Mini Apps.">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="6u6">
 <meta property="og:url" content="https://gh6u6.github.io/">
@@ -130,7 +130,7 @@ main::-webkit-scrollbar{display:none}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* ===== бренд: Display Large ===== */
-.brand{margin:0 12px clamp(14px,3vh,24px);display:flex;flex:none;line-height:0}
+.brand{margin:0 12px clamp(14px,3vh,24px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;line-height:0}
 .mark{position:relative;display:block;height:clamp(32px,5.5vh,52px);aspect-ratio:683/243}
 .mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--md-on-surface)}
 .mark .shape{will-change:opacity;animation:mark-in .9s var(--standard) both;animation-delay:.1s}
@@ -150,6 +150,19 @@ button.mark{display:block;padding:0;margin:0;border:0;background:none;color:inhe
 button.mark:active{transform:scale(.96)}
 button.mark:focus-visible{outline:3px solid var(--md-primary);outline-offset:6px;border-radius:var(--shape-s)}
 .theming,.theming *:not(.glow),.theming *::before,.theming *::after{transition:none!important}
+
+/* ===== кнопка «Удалённый доступ»: справа вверху ===== */
+.remote{
+  display:flex;align-items:center;gap:8px;flex:none;
+  justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;
+  background:var(--md-secondary-container);color:var(--md-on-secondary-container);
+  text-decoration:none;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;white-space:nowrap;
+  touch-action:manipulation;
+  animation:mark-in .9s var(--standard) .1s both;
+  transition:transform .2s var(--emphasized);
+}
+.remote svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.remote:active{transform:scale(.96)}
 
 /* ===== «Поддержать меня»: снизу, без плашки ===== */
 .support{
@@ -278,6 +291,8 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 .item-pad{padding:0 16px 16px 76px;opacity:0;transition:opacity .2s var(--standard)}
 .item.open .item-pad{opacity:1;transition:opacity .3s var(--standard) .1s}
 .item-pad p{margin:0;text-wrap:pretty;font-size:15px;line-height:22px;letter-spacing:.1px;color:var(--md-on-surface-variant)}
+.item-pad p+p{margin-top:8px}
+.item-pad p b{font-weight:500;color:var(--md-on-surface)}
 
 
 /* анимация закончилась: снимаем слой и will-change, элемент остаётся в конечном состоянии */
@@ -295,7 +310,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 @media (max-height:780px){.item-pad p{margin-bottom:0}}
 @media (prefers-reduced-motion:reduce){
   .in{animation:none;opacity:1;transform:none}
-  .btn,.btn svg,.item,.item-body,.item-pad,.chev,.lead,.lead::after,.list,.state::before,.support,.support .coin,button.mark,.scrim,.sheet,.sheet-btn,.sheet-btn::before{transition:none!important}
+  .btn,.btn svg,.remote,.item,.item-body,.item-pad,.chev,.lead,.lead::after,.list,.state::before,.support,.support .coin,button.mark,.scrim,.sheet,.sheet-btn,.sheet-btn::before{transition:none!important}
   .ripple{display:none}
   .btn svg{transform:none!important}
   .mark .shape{animation:none}
@@ -305,7 +320,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 </head>
 <body>
 <main>
-  <div class="brand"><h1 class="sr-only">6u6</h1><button class="mark" id="logoBtn" type="button" aria-label="6u6: сменить тему"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></button></div>
+  <div class="brand"><h1 class="sr-only">6u6</h1><button class="mark" id="logoBtn" type="button" aria-label="6u6: сменить тему"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></button><a class="remote state" href="remote.html" aria-label="Удалённый доступ: скачать приложение" title="Удалённый доступ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></svg></a></div>
   <p class="lede in" style="--i:1">Опишите задачу, и&nbsp;я&nbsp;отвечу, что&nbsp;можно сделать.</p>
 
     <div class="btns in" style="--i:2">
@@ -336,7 +351,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
     <section class="item" aria-labelledby="t2">
       <button class="item-head state" type="button" aria-expanded="false" aria-controls="b2">
         <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg></span>
-        <span class="txt"><b id="t2">Разработка</b><span>Сайты, боты, приложения</span></span>
+        <span class="txt"><b id="t2">Разработка</b><span>Сайты и боты</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
       </button>
       <div class="item-body" id="b2" role="region" aria-labelledby="t2"><div class="item-inner"><div class="item-pad">
@@ -347,11 +362,22 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
     <section class="item" aria-labelledby="t3">
       <button class="item-head state" type="button" aria-expanded="false" aria-controls="b3">
         <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
-        <span class="txt"><b id="t3">Смартфоны</b><span>Запчасти и обслуживание</span></span>
+        <span class="txt"><b id="t3">Смартфоны</b><span>Обслуживание</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
       </button>
       <div class="item-body" id="b3" role="region" aria-labelledby="t3"><div class="item-inner"><div class="item-pad">
-        <p>Установка защитных стёкол. Замена дисплеев, задних крышек и других компонентов смартфонов. Помощь с подбором необходимых деталей</p>
+        <p>Замена компонентов, установка защитных стёкол, настройка системы, установка приложений, перенос данных и очистка памяти.</p>
+      </div></div></div>
+    </section>
+
+    <section class="item" aria-labelledby="t4">
+      <button class="item-head state" type="button" aria-expanded="false" aria-controls="b4">
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span>
+        <span class="txt"><b id="t4">Ускоритель</b><span>Интернет и сеть</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+      </button>
+      <div class="item-body" id="b4" role="region" aria-labelledby="t4"><div class="item-inner"><div class="item-pad">
+        <p>Настройка и оптимизация интернет-доступа, работа с сетевыми параметрами и подключениями на Windows, iOS и Android, включая мобильные сети.</p>
       </div></div></div>
     </section>
   </div>
