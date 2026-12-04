@@ -58,7 +58,7 @@
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .btn,.item-head,.brand,.lede,.note{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 ::selection{background:transparent}
-html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;height:100%;overflow:hidden;scroll-padding:16px;background:#000}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;height:100%;overflow:hidden;scroll-padding:16px;background:#000}
 body{
   margin:0;position:fixed;inset:0;overflow:hidden;
   background:var(--md-surface);color:var(--md-on-surface);
@@ -287,6 +287,89 @@ main::-webkit-scrollbar{display:none}
         setTimeout(function(){d.remove()},900);
       });
     });
+  }
+
+  // упругая «пружинка» для пальца: тянешь вверх или вниз за край, и страница мягко возвращается (в обе стороны и каждый раз)
+  if(!reduce){
+    var main=document.querySelector('main');
+    var D=220,C=.55,sx=0,sy=0,ly=0,raw=0,manual=false,tracking=false,timer=0;
+    var f=function(x){var q=x<0?-1:1;return q*(1-1/(Math.abs(x)*C/D+1))*D};
+    var inv=function(o){var q=o<0?-1:1,a=Math.min(Math.abs(o),D*.95);return q*(D/C)*(1/(1-a/D)-1)};
+    var setOff=function(o){main.style.transform='translate3d(0,'+o+'px,0)'};
+    var curOff=function(){var t=getComputedStyle(main).transform;if(!t||t==='none')return 0;var v=t.match(/matrix.*\((.+)\)/);return v?(parseFloat(v[1].split(',')[5])||0):0};
+    var clear=function(){main.style.transition='';main.style.transform='';main.style.willChange=''};
+    document.addEventListener('touchstart',function(e){
+      if(e.touches.length!==1){tracking=false;return}
+      tracking=true;manual=false;raw=0;
+      sx=e.touches[0].clientX;sy=ly=e.touches[0].clientY;
+      clearTimeout(timer);
+      var o=curOff();
+      if(o){main.style.transition='none';setOff(o);raw=inv(o);manual=true}
+    },{passive:true});
+    document.addEventListener('touchmove',function(e){
+      if(!tracking)return;
+      var t=e.touches[0],y=t.clientY,dy=y-ly;ly=y;
+      if(!manual){
+        var tot=y-sy;
+        if(Math.abs(tot)<6||Math.abs(t.clientX-sx)>Math.abs(tot)||!e.cancelable)return;
+        var atTop=main.scrollTop<=0,atBottom=main.scrollTop+main.clientHeight>=main.scrollHeight-1;
+        if(!((atTop&&tot>0)||(atBottom&&tot<0)))return;
+        manual=true;main.style.transition='none';main.style.willChange='transform';
+        dy=0;
+      }
+      if(e.cancelable)e.preventDefault();
+      var d=dy;
+      if(raw!==0){var nr=raw+d;if(nr*raw<=0){d=nr;raw=0}else{raw=nr;d=0}}
+      if(d!==0){
+        if(d>0){var use=Math.min(main.scrollTop,d);main.scrollTop-=use;raw=d-use}
+        else{var room=main.scrollHeight-main.clientHeight-main.scrollTop,u2=Math.min(room,-d);main.scrollTop+=u2;raw=d+u2}
+      }
+      setOff(f(raw));
+    },{passive:false});
+    var release=function(){
+      if(!tracking)return;tracking=false;
+      if(!manual)return;
+      manual=false;raw=0;
+      main.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';
+      setOff(0);
+      timer=setTimeout(clear,650);
+    };
+    document.addEventListener('touchend',release,{passive:true});
+    document.addEventListener('touchcancel',release,{passive:true});
+  }
+
+  // упругая «пружинка» для колеса мыши и трекпада
+  if(!reduce){
+    var wm=document.querySelector('main'),WD=220,WC=.55,wraw=0,wtimer=0,wclear=0;
+    var wf=function(x){var q=x<0?-1:1;return q*(1-1/(Math.abs(x)*WC/WD+1))*WD};
+    var winv=function(o){var q=o<0?-1:1,a=Math.min(Math.abs(o),WD*.95);return q*(WD/WC)*(1/(1-a/WD)-1)};
+    var wcur=function(){var t=getComputedStyle(wm).transform;if(!t||t==='none')return 0;var v=t.match(/matrix.*\((.+)\)/);return v?(parseFloat(v[1].split(',')[5])||0):0};
+    var wend=function(){wm.style.transition='';wm.style.transform='';wm.style.willChange=''};
+    var wback=function(ms,ease){
+      wraw=0;wm.style.transition='transform '+ms+'ms '+ease;wm.style.transform='translate3d(0,0,0)';
+      clearTimeout(wclear);wclear=setTimeout(wend,ms+50);
+    };
+    addEventListener('wheel',function(e){
+      if(e.ctrlKey)return;
+      var dy=e.deltaY;
+      if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=wm.clientHeight;
+      if(!dy||Math.abs(e.deltaX)>Math.abs(dy))return;
+      var max=wm.scrollHeight-wm.clientHeight,atTop=wm.scrollTop<=0,atBottom=wm.scrollTop>=max-1;
+      if(wraw===0){
+        var o=wcur();
+        if(o)wraw=winv(o);                                   // схватили во время возврата
+        else if(!((atTop&&dy<0)||(atBottom&&dy>0)))return;   // обычная прокрутка в середине
+      }
+      var n=wraw-dy*.6;
+      if(wraw!==0&&n*wraw<=0){clearTimeout(wtimer);wback(200,'ease-out');return}
+      e.preventDefault();
+      clearTimeout(wclear);clearTimeout(wtimer);
+      wraw=Math.max(-600,Math.min(600,n));
+      wm.style.willChange='transform';
+      wm.style.transition='transform .12s cubic-bezier(.2,0,0,1)';
+      wm.style.transform='translate3d(0,'+wf(wraw)+'px,0)';
+      wtimer=setTimeout(function(){wback(600,'cubic-bezier(.22,1,.36,1)')},110);
+    },{passive:false});
   }
 
   // аккордеон
