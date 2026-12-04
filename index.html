@@ -8,7 +8,7 @@
 (function(){
   var t;
   try{t=localStorage.getItem('theme')}catch(e){}
-  if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  if(t!=='light')t='dark';
   document.documentElement.setAttribute('data-theme',t);
   var m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute('content',t==='light'?'#ffffff':'#000000');
@@ -161,7 +161,7 @@ button.mark:focus-visible{outline:3px solid var(--md-primary);outline-offset:6px
   animation:mark-in .9s var(--standard) .1s both;
   transition:transform .2s var(--emphasized);
 }
-.remote svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.remote svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .remote:active{transform:scale(.96)}
 
 /* ===== «Поддержать меня»: снизу, без плашки ===== */
@@ -320,7 +320,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 </head>
 <body>
 <main>
-  <div class="brand"><h1 class="sr-only">6u6</h1><button class="mark" id="logoBtn" type="button" aria-label="6u6: сменить тему"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></button><a class="remote state" href="remote.html" aria-label="Удалённый доступ: скачать приложение" title="Удалённый доступ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></svg></a></div>
+  <div class="brand"><h1 class="sr-only">6u6</h1><button class="mark" id="logoBtn" type="button" aria-label="6u6: сменить тему"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></button><a class="remote state" href="remote.html" aria-label="Удалённый доступ: скачать приложение" title="Удалённый доступ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M8.5 21h7M12 16.5V21"/><path d="M9 6.6l7 2.8-3.1 1-1 3.1z" stroke-width="1.8"/></svg></a></div>
   <p class="lede in" style="--i:1">Опишите задачу, и&nbsp;я&nbsp;отвечу, что&nbsp;можно сделать.</p>
 
     <div class="btns in" style="--i:2">
@@ -339,7 +339,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
   <div class="list in" id="list" style="--i:4">
     <section class="item" aria-labelledby="t1">
       <button class="item-head state" type="button" aria-expanded="false" aria-controls="b1">
-        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19v1a2 2 0 0 1-2 2h-4"/></svg></span>
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
         <span class="txt"><b id="t1">IT-поддержка</b><span>Компьютеры и ноутбуки</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
       </button>
@@ -350,7 +350,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 
     <section class="item" aria-labelledby="t2">
       <button class="item-head state" type="button" aria-expanded="false" aria-controls="b2">
-        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg></span>
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
         <span class="txt"><b id="t2">Разработка</b><span>Сайты и боты</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
       </button>
@@ -361,7 +361,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 
     <section class="item" aria-labelledby="t3">
       <button class="item-head state" type="button" aria-expanded="false" aria-controls="b3">
-        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M12 18h.01"/></svg></span>
         <span class="txt"><b id="t3">Смартфоны</b><span>Обслуживание</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
       </button>
@@ -372,7 +372,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
 
     <section class="item" aria-labelledby="t4">
       <button class="item-head state" type="button" aria-expanded="false" aria-controls="b4">
-        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span>
+        <span class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
         <span class="txt"><b id="t4">Ускоритель</b><span>Интернет и сеть</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
       </button>
@@ -496,7 +496,7 @@ body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition
       var saved;try{saved=localStorage.getItem('theme')}catch(x){}
       if(!saved&&!pending){want=e.matches?'light':'dark';apply(want)}
     };
-    if(mq.addEventListener)mq.addEventListener('change',onSys);
+    // по умолчанию всегда тёмная тема, за системной больше не следуем
   })();
 
   // всплывашка «Поддержать меня»
