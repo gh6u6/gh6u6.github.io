@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#000000">
 <script>
 (function(){
-  var t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  var t;
+  try{t=localStorage.getItem('theme')}catch(e){}
+  if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
   document.documentElement.setAttribute('data-theme',t);
   var m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute('content',t==='light'?'#ffffff':'#000000');
@@ -18,6 +20,15 @@
 <meta property="og:title" content="6u6: IT-поддержка и разработка">
 <meta property="og:description" content="IT-поддержка, смартфоны, сайты, боты и Mini Apps.">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="6u6">
+<meta property="og:url" content="https://gh6u6.github.io/">
+<link rel="canonical" href="https://gh6u6.github.io/">
+<meta property="og:image" content="https://gh6u6.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="6u6">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>.item-body{grid-template-rows:1fr}.item-pad{opacity:1}.chev,.support{display:none}</style></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-40 -260 763 763%22%3E%3Crect x=%22-40%22 y=%22-260%22 width=%22763%22 height=%22763%22 rx=%22170%22 fill=%22%23000%22/%3E%3Cg fill=%22%23fff%22%3E%3Cg id=%22s%22%3E%3Crect x=%2238%22 y=%220%22 width=%22142%22 height=%2242%22 rx=%2221%22/%3E%3Crect x=%220%22 y=%2238%22 width=%2242%22 height=%2276%22 rx=%2221%22/%3E%3Crect x=%2240%22 y=%2290%22 width=%22136%22 height=%2242%22 rx=%2221%22/%3E%3Crect x=%220%22 y=%22124%22 width=%2242%22 height=%2281%22 rx=%2221%22/%3E%3Crect x=%22166%22 y=%22124%22 width=%2242%22 height=%2281%22 rx=%2221%22/%3E%3Crect x=%2236%22 y=%22201%22 width=%22144%22 height=%2242%22 rx=%2221%22/%3E%3C/g%3E%3Crect x=%22248%22 y=%2270%22 width=%2242%22 height=%22130%22 rx=%2221%22/%3E%3Crect x=%22380%22 y=%2270%22 width=%2242%22 height=%22130%22 rx=%2221%22/%3E%3Crect x=%22282%22 y=%22201%22 width=%22108%22 height=%2242%22 rx=%2221%22/%3E%3Cuse href=%22%23s%22 x=%22475%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* ===== Material Design 3: токены (тёмная нейтральная схема) ===== */
@@ -67,18 +78,19 @@
 
 :root[data-theme="light"]{
   color-scheme:light;
+  /* точные инверсии тёмных значений: круговая волна заканчивается без скачка цвета */
   --md-surface:#fff;
-  --md-surface-container-low:#f7f7f7;
-  --md-surface-container:#f2f2f2;
-  --md-surface-container-high:#e8e8e8;
-  --md-surface-container-highest:#dedede;
+  --md-surface-container-low:#f4f4f4;
+  --md-surface-container:#eaeaea;
+  --md-surface-container-high:#e0e0e0;
+  --md-surface-container-highest:#d5d5d5;
   --md-on-surface:#000;
-  --md-on-surface-variant:#4a4a4a;
-  --md-on-surface-subtle:#6b6b6b;
-  --md-outline-variant:#d6d6d6;
+  --md-on-surface-variant:#4f4f4f;
+  --md-on-surface-subtle:#757575;
+  --md-outline-variant:#d5d5d5;
   --md-primary:#000;
   --md-on-primary:#fff;
-  --md-secondary-container:#ebebeb;
+  --md-secondary-container:#dcdcdc;
   --md-on-secondary-container:#000;
   --glow-color:rgba(0,0,0,.18);
   --glow-op:.14;
@@ -86,7 +98,6 @@
 
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .btn,.item-head,.brand,.lede{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-::selection{background:transparent}
 html{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;height:100%;overflow:hidden;scroll-padding:16px;background:var(--md-surface)}
 body{
   margin:0;position:fixed;inset:0;overflow:hidden;
@@ -117,6 +128,7 @@ main::-webkit-scrollbar{display:none}
 .ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.10;transform:scale(0);will-change:transform,opacity;animation:ripple .7s var(--standard) forwards;pointer-events:none}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* ===== бренд: Display Large ===== */
 .brand{margin:0 12px clamp(14px,3vh,24px);display:flex;flex:none;line-height:0}
 .mark{position:relative;display:block;height:clamp(32px,5.5vh,52px);aspect-ratio:683/243}
@@ -124,16 +136,29 @@ main::-webkit-scrollbar{display:none}
 .mark .shape{will-change:opacity;animation:mark-in .9s var(--standard) both;animation-delay:.1s}
 /* свечение статично (размыто один раз), анимируется только прозрачность: один плавный подъём, без пульсаций */
 .mark .glow{filter:blur(7px);opacity:0;will-change:opacity;transform:translateZ(0);animation:glow-in 2.2s var(--standard) .5s forwards}
+/* вступление закончилось: никаких слоёв и анимаций, логотип перекрашивается как обычный элемент */
+.mark.settled .shape,.mark.settled .glow{animation:none;will-change:auto}
+.mark.settled .shape{opacity:1}
+.mark.settled .glow{opacity:var(--glow-op);transform:none;transition:opacity .35s var(--standard)}
+/* пока идёт смена темы свечение плавно гаснет и потом проявляется уже в новой теме: без мерцания на подмене */
+.theming .mark.settled .glow{opacity:0}
 @keyframes mark-in{from{opacity:0}to{opacity:1}}
 @keyframes glow-in{from{opacity:0}to{opacity:var(--glow-op)}}
 
-/* ===== «Поддержать проект»: мелкая монетка, без плашки ===== */
+/* ===== логотип: смена темы круговой волной от него (кольцо-инверсия на GPU, без снимков страницы) ===== */
+button.mark{display:block;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s var(--emphasized)}
+button.mark:active{transform:scale(.96)}
+button.mark:focus-visible{outline:3px solid var(--md-primary);outline-offset:6px;border-radius:var(--shape-s)}
+.theming,.theming *:not(.glow),.theming *::before,.theming *::after{transition:none!important}
+
+/* ===== «Поддержать меня»: снизу, без плашки ===== */
 .support{
   display:flex;align-items:center;justify-content:center;gap:8px;flex:none;
-  margin:clamp(12px,2.5vh,20px) 12px 0;padding:10px 0 6px;
+  margin:auto 12px 0;padding-top:20px;
   color:var(--md-on-surface-subtle);text-decoration:none;
   font-size:15px;line-height:22px;letter-spacing:.1px;font-weight:500;
   touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:none;border:0;font-family:var(--font);cursor:pointer;
   transition:color .2s var(--standard);
 }
 .support:focus-visible{outline:3px solid var(--md-primary);outline-offset:3px;border-radius:var(--shape-s)}
@@ -146,6 +171,43 @@ main::-webkit-scrollbar{display:none}
 }
 .support:active{color:var(--md-on-surface)}
 .support:active .coin{transform:rotateY(360deg)}
+
+/* ===== всплывашка «Поддержать меня» (bottom sheet) ===== */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s var(--standard),visibility 0s .3s}
+.sheet{
+  position:fixed;z-index:51;left:50%;bottom:0;width:min(100%,440px);
+  padding:28px 24px max(24px,calc(env(safe-area-inset-bottom) + 16px));
+  background:var(--md-surface-container-high);color:var(--md-on-surface);
+  border-radius:28px 28px 0 0;text-align:center;touch-action:none;
+  transform:translate(-50%,100%);visibility:hidden;
+  transition:transform .35s var(--emphasized),visibility 0s .35s;
+}
+.sheet::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--md-on-surface-subtle);opacity:.45}
+/* пока всплывашка уезжает, она не перехватывает нажатия: нижнюю надпись можно нажать сразу */
+.scrim,.sheet{pointer-events:none}
+body.sheet-open .scrim,body.sheet-open .sheet{pointer-events:auto}
+body.sheet-open .scrim{opacity:1;visibility:visible;transition:opacity .3s var(--standard),visibility 0s}
+body.sheet-open .sheet{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--emphasized-decel),visibility 0s}
+.sheet-icon{width:64px;height:64px;border-radius:20px;background:var(--md-primary);display:grid;place-items:center;margin:4px auto 20px}
+.sheet-icon svg{width:40px;height:40px;fill:none;stroke:var(--md-on-primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet-icon .rim{stroke-width:1.2;opacity:.5}
+.sheet h2{margin:0 0 8px;font-size:22px;font-weight:500;line-height:28px;letter-spacing:0}
+.sheet p{margin:0 auto 28px;max-width:320px;font-size:15px;line-height:22px;letter-spacing:.1px;color:var(--md-on-surface-variant);text-wrap:balance}
+.sheet-actions{display:flex;flex-direction:column;gap:4px}
+.sheet-btn{
+  all:unset;box-sizing:border-box;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;border-radius:20px;cursor:pointer;
+  font:500 17px/24px var(--font);letter-spacing:.1px;text-decoration:none;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .2s var(--emphasized);
+}
+.sheet-btn::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .2s var(--standard)}
+@media (hover:hover) and (pointer:fine){.sheet-btn:hover::before{opacity:var(--state-hover)}}
+.sheet-btn:active{transform:scale(.98)}
+.sheet-btn:active::before{opacity:var(--state-press)}
+.sheet-btn:focus-visible{outline:3px solid var(--md-primary);outline-offset:3px}
+.sheet-btn.primary{height:60px;background:var(--md-primary);color:var(--md-on-primary)}
+.sheet-btn.text{height:52px;color:var(--md-on-surface-variant);font-size:15px;line-height:22px}
 
 /* ===== подзаголовок: Body Large ===== */
 .lede{margin:0 12px clamp(14px,3.5vh,28px);font-size:15px;line-height:22px;letter-spacing:.1px;text-wrap:balance;color:var(--md-on-surface-variant)}
@@ -217,19 +279,6 @@ main::-webkit-scrollbar{display:none}
 .item.open .item-pad{opacity:1;transition:opacity .3s var(--standard) .1s}
 .item-pad p{margin:0;text-wrap:pretty;font-size:15px;line-height:22px;letter-spacing:.1px;color:var(--md-on-surface-variant)}
 
-/* ассист-чипы M3 */
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  display:inline-flex;align-items:center;height:32px;padding:0 12px;
-  border-radius:var(--shape-s);border:1px solid var(--md-outline-variant);
-  font-size:15px;font-weight:500;letter-spacing:.1px;color:var(--md-on-surface);
-  opacity:0;transition:opacity .25s var(--standard);
-}
-.item.open .chip{opacity:1}
-.item.open .chip:nth-child(1){transition-delay:.12s}
-.item.open .chip:nth-child(2){transition-delay:.16s}
-.item.open .chip:nth-child(3){transition-delay:.20s}
-.item.open .chip:nth-child(4){transition-delay:.24s}
 
 /* анимация закончилась: снимаем слой и will-change, элемент остаётся в конечном состоянии */
 .in.done{animation:none;opacity:1;transform:none;will-change:auto}
@@ -243,10 +292,10 @@ main::-webkit-scrollbar{display:none}
   .txt span{font-size:14px}
 }
 @media (max-height:700px){main{padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px))}}
-@media (max-height:780px){.chips{display:none}.item-pad p{margin-bottom:0}}
+@media (max-height:780px){.item-pad p{margin-bottom:0}}
 @media (prefers-reduced-motion:reduce){
   .in{animation:none;opacity:1;transform:none}
-  .btn,.btn svg,.item,.item-body,.item-pad,.chip,.chev,.lead,.lead::after,.list,.state::before,.support,.support .coin{transition:none}
+  .btn,.btn svg,.item,.item-body,.item-pad,.chev,.lead,.lead::after,.list,.state::before,.support,.support .coin,button.mark,.scrim,.sheet,.sheet-btn,.sheet-btn::before{transition:none!important}
   .ripple{display:none}
   .btn svg{transform:none!important}
   .mark .shape{animation:none}
@@ -256,7 +305,7 @@ main::-webkit-scrollbar{display:none}
 </head>
 <body>
 <main>
-  <h1 class="brand" aria-label="6u6"><span class="mark"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></span></h1>
+  <div class="brand"><h1 class="sr-only">6u6</h1><button class="mark" id="logoBtn" type="button" aria-label="6u6: сменить тему"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></button></div>
   <p class="lede in" style="--i:1">Опишите задачу, и&nbsp;я&nbsp;отвечу, что&nbsp;можно сделать.</p>
 
     <div class="btns in" style="--i:2">
@@ -307,12 +356,22 @@ main::-webkit-scrollbar{display:none}
     </section>
   </div>
 
-  <a class="support in" style="--i:5" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a23f39-9029-7334-ae41-d987cfb6e6b2" target="_blank" rel="noopener">
-    <svg class="ic-coin" viewBox="0 0 24 24" aria-hidden="true"><g class="coin"><circle cx="12" cy="12" r="9.5"/><circle class="rim" cx="12" cy="12" r="6.6"/><path d="M10.6 15.6V8.4h2.7a2 2 0 0 1 0 4h-2.7"/><path d="M9.2 13.8h4.6"/></g></svg>
-    <span>Поддержать проект</span>
-  </a>
 
+  <button class="support in" type="button" style="--i:5" aria-haspopup="dialog">
+    <svg class="ic-coin" viewBox="0 0 24 24" aria-hidden="true"><g class="coin"><circle cx="12" cy="12" r="9.5"/><circle class="rim" cx="12" cy="12" r="6.6"/><path d="M10.6 15.6V8.4h2.7a2 2 0 0 1 0 4h-2.7"/><path d="M9.2 13.8h4.6"/></g></svg>
+    <span>Поддержать меня</span>
+  </button>
 </main>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle class="rim" cx="12" cy="12" r="6.6"/><path d="M10.6 15.6V8.4h2.7a2 2 0 0 1 0 4h-2.7"/><path d="M9.2 13.8h4.6"/></svg></div>
+  <h2 id="sheetTitle">Поддержать меня</h2>
+  <p>Если моя работа вам пригодилась, можно поддержать меня любой суммой. Это помогает развивать проект. Спасибо!</p>
+  <div class="sheet-actions">
+    <a class="sheet-btn primary" id="sheetGo" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a23f39-9029-7334-ae41-d987cfb6e6b2" target="_blank" rel="noopener">Поддержать</a>
+    <button class="sheet-btn text" id="sheetNo" type="button">Не сейчас</button>
+  </div>
+</div>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -339,55 +398,6 @@ main::-webkit-scrollbar{display:none}
     });
   }
 
-  // упругая «пружинка» для пальца: тянешь вверх или вниз за край, и страница мягко возвращается (в обе стороны и каждый раз)
-  if(!reduce){
-    var main=document.querySelector('main');
-    var D=220,C=.55,sx=0,sy=0,ly=0,raw=0,manual=false,tracking=false,timer=0;
-    var f=function(x){var q=x<0?-1:1;return q*(1-1/(Math.abs(x)*C/D+1))*D};
-    var inv=function(o){var q=o<0?-1:1,a=Math.min(Math.abs(o),D*.95);return q*(D/C)*(1/(1-a/D)-1)};
-    var setOff=function(o){main.style.transform='translate3d(0,'+o+'px,0)'};
-    var curOff=function(){var t=getComputedStyle(main).transform;if(!t||t==='none')return 0;var v=t.match(/matrix.*\((.+)\)/);return v?(parseFloat(v[1].split(',')[5])||0):0};
-    var clear=function(){main.style.transition='';main.style.transform='';main.style.willChange=''};
-    document.addEventListener('touchstart',function(e){
-      if(e.touches.length!==1){tracking=false;return}
-      tracking=true;manual=false;raw=0;
-      sx=e.touches[0].clientX;sy=ly=e.touches[0].clientY;
-      clearTimeout(timer);
-      var o=curOff();
-      if(o){main.style.transition='none';setOff(o);raw=inv(o);manual=true}
-    },{passive:true});
-    document.addEventListener('touchmove',function(e){
-      if(!tracking)return;
-      var t=e.touches[0],y=t.clientY,dy=y-ly;ly=y;
-      if(!manual){
-        var tot=y-sy;
-        if(Math.abs(tot)<6||Math.abs(t.clientX-sx)>Math.abs(tot)||!e.cancelable)return;
-        var atTop=main.scrollTop<=0,atBottom=main.scrollTop+main.clientHeight>=main.scrollHeight-1;
-        if(!((atTop&&tot>0)||(atBottom&&tot<0)))return;
-        manual=true;main.style.transition='none';main.style.willChange='transform';
-        dy=0;
-      }
-      if(e.cancelable)e.preventDefault();
-      var d=dy;
-      if(raw!==0){var nr=raw+d;if(nr*raw<=0){d=nr;raw=0}else{raw=nr;d=0}}
-      if(d!==0){
-        if(d>0){var use=Math.min(main.scrollTop,d);main.scrollTop-=use;raw=d-use}
-        else{var room=main.scrollHeight-main.clientHeight-main.scrollTop,u2=Math.min(room,-d);main.scrollTop+=u2;raw=d+u2}
-      }
-      setOff(f(raw));
-    },{passive:false});
-    var release=function(){
-      if(!tracking)return;tracking=false;
-      if(!manual)return;
-      manual=false;raw=0;
-      main.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';
-      setOff(0);
-      timer=setTimeout(clear,650);
-    };
-    document.addEventListener('touchend',release,{passive:true});
-    document.addEventListener('touchcancel',release,{passive:true});
-  }
-
   // упругая «пружинка» для колеса мыши и трекпада
   if(!reduce){
     var wm=document.querySelector('main'),WD=220,WC=.55,wraw=0,wtimer=0,wclear=0;
@@ -400,7 +410,7 @@ main::-webkit-scrollbar{display:none}
       clearTimeout(wclear);wclear=setTimeout(wend,ms+50);
     };
     addEventListener('wheel',function(e){
-      if(e.ctrlKey)return;
+      if(e.ctrlKey||document.body.classList.contains('sheet-open'))return;
       var dy=e.deltaY;
       if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=wm.clientHeight;
       if(!dy||Math.abs(e.deltaX)>Math.abs(dy))return;
@@ -422,15 +432,123 @@ main::-webkit-scrollbar{display:none}
     },{passive:false});
   }
 
-  // тема следует системной
+  // смена темы по нажатию на логотип: круговая волна от него
   (function(){
-    var root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+    var root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]'),logo=document.getElementById('logoBtn'),tm=0,busy=false;
     var apply=function(t){
       root.setAttribute('data-theme',t);
       if(meta)meta.setAttribute('content',t==='light'?'#ffffff':'#000000');
     };
-    var mq=matchMedia('(prefers-color-scheme: light)');
-    if(mq.addEventListener)mq.addEventListener('change',function(e){apply(e.matches?'light':'dark')});
+    apply(root.getAttribute('data-theme')||'dark');
+    // каждое нажатие запускает свою волну; волны накладываются друг на друга и не мешают
+    // (круг инвертирует цвета, а по окончании тема переключается ровно на ту же инверсию)
+    var settle=function(){logo.classList.add('settled')};
+    logo.querySelector('.glow').addEventListener('animationend',settle);
+    if(reduce)settle();
+    var flip=function(t){return t==='light'?'dark':'light'};
+    var want=root.getAttribute('data-theme')||'dark',pending=0;
+    logo.addEventListener('click',function(){
+      want=flip(want);
+      try{localStorage.setItem('theme',want)}catch(e){}
+      if(reduce){apply(want);return}
+      pending++;clearTimeout(tm);
+      root.classList.add('theming');
+      var r=logo.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*1.2;
+      var o=document.createElement('div');
+      var B=256,S=2*R/B; // растр 256px, до нужного размера растягивает GPU: экономит память и кадры
+      o.style.cssText='position:fixed;left:'+(x-B/2)+'px;top:'+(y-B/2)+'px;width:'+B+'px;height:'+B+'px;background:radial-gradient(circle closest-side,#fff 0,#fff 91%,rgba(255,255,255,0) 100%);mix-blend-mode:difference;pointer-events:none;z-index:99;will-change:transform;transform:scale(0)';
+      document.body.appendChild(o);
+      var done=function(){
+        apply(flip(root.getAttribute('data-theme')));o.remove();
+        if(--pending===0)tm=setTimeout(function(){root.classList.remove('theming')},60);
+      };
+      o.animate({transform:['scale(0)','scale('+S+')']},{duration:750,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'}).finished.then(done,done);
+    });
+    // пока тема не выбрана вручную, следуем теме устройства
+    var mq=matchMedia('(prefers-color-scheme: light)'),onSys=function(e){
+      var saved;try{saved=localStorage.getItem('theme')}catch(x){}
+      if(!saved&&!pending){want=e.matches?'light':'dark';apply(want)}
+    };
+    if(mq.addEventListener)mq.addEventListener('change',onSys);
+  })();
+
+  // всплывашка «Поддержать меня»
+  (function(){
+    var link=document.querySelector('.support'),sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim'),
+        go=document.getElementById('sheetGo'),no=document.getElementById('sheetNo'),main=document.querySelector('main');
+    var ready=false,rt=0,armed=false,dragged=false;
+    var reset=function(){sheet.style.transform='';sheet.style.transition='';scrim.style.opacity='';scrim.style.transition=''};
+    var open=function(){
+      // первые 500 мс нажатия игнорируются: «сквозной» тап не должен попасть в кнопку или фон
+      ready=false;armed=false;clearTimeout(rt);rt=setTimeout(function(){ready=true},500);
+      reset();
+      document.body.classList.add('sheet-open');
+      sheet.setAttribute('aria-hidden','false');main.inert=true;
+      setTimeout(function(){go.focus({preventScroll:true})},60);
+    };
+    var close=function(back){
+      document.body.classList.remove('sheet-open');
+      sheet.setAttribute('aria-hidden','true');main.inert=false;
+      reset();
+      if(back!==false)link.focus({preventScroll:true});
+    };
+    link.addEventListener('click',open);
+    no.addEventListener('click',function(){if(ready)close()});
+    scrim.addEventListener('click',function(){if(ready)close()});
+    // в банк переходим только по настоящему нажатию именно на эту кнопку (или с клавиатуры)
+    go.addEventListener('pointerdown',function(){if(ready)armed=true});
+    go.addEventListener('click',function(e){
+      if(!ready||(e.detail!==0&&!armed)){e.preventDefault();return}
+      armed=false;close(false);
+    });
+    document.addEventListener('keydown',function(e){
+      if(!document.body.classList.contains('sheet-open'))return;
+      if(e.key==='Escape'){close()}
+      else if(e.key==='Tab'){ // фокус остаётся внутри всплывашки
+        var f=e.shiftKey?go:no,l=e.shiftKey?no:go;
+        if(document.activeElement===f){e.preventDefault();l.focus()}
+        else if(!sheet.contains(document.activeElement)){e.preventDefault();go.focus()}
+      }
+    });
+
+    // закрытие свайпом вниз: лист едет за пальцем, фон светлеет
+    var sy=0,st=0,dy=0,drag=false,pid=null;
+    sheet.addEventListener('pointerdown',function(e){
+      if(!document.body.classList.contains('sheet-open')||e.button>0)return;
+      sy=e.clientY;st=e.timeStamp;dy=0;drag=false;pid=e.pointerId;
+    });
+    sheet.addEventListener('pointermove',function(e){
+      if(pid!==e.pointerId)return;
+      var d=e.clientY-sy;
+      if(!drag){
+        if(Math.abs(d)<8)return;
+        if(d<0){pid=null;return}            // вверх не тянем
+        drag=true;armed=false;
+        try{sheet.setPointerCapture(pid)}catch(x){}
+        sheet.style.transition='none';scrim.style.transition='none';
+      }
+      dy=Math.max(0,d);
+      sheet.style.transform='translate(-50%,'+dy+'px)';
+      scrim.style.opacity=String(Math.max(0,1-dy/sheet.offsetHeight));
+    });
+    var end=function(e){
+      if(pid!==e.pointerId)return;pid=null;
+      if(!drag)return;
+      drag=false;dragged=true;setTimeout(function(){dragged=false},80);
+      var v=dy/Math.max(1,e.timeStamp-st);
+      if(e.type!=='pointercancel'&&(dy>sheet.offsetHeight*.3||v>.6)){
+        close();                              // reset() внутри: лист доезжает вниз штатной анимацией
+      }else{
+        sheet.style.transition='transform .3s var(--emphasized)';scrim.style.transition='opacity .3s var(--standard)';
+        sheet.style.transform='';scrim.style.opacity='';
+        setTimeout(function(){if(document.body.classList.contains('sheet-open'))reset()},320);
+      }
+    };
+    sheet.addEventListener('pointerup',end);
+    sheet.addEventListener('pointercancel',end);
+    // жест не должен срабатывать как нажатие на кнопку
+    sheet.addEventListener('click',function(e){if(dragged){e.preventDefault();e.stopPropagation()}},true);
   })();
 
   // аккордеон
