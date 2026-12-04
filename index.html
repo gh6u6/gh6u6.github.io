@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<script>
+(function(){
+  var t;
+  try{t=localStorage.getItem('theme')}catch(e){}
+  if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',t==='light'?'#ffffff':'#000000');
+})();
+</script>
 <title>6u6: IT-поддержка и разработка</title>
 <meta name="description" content="IT-поддержка компьютеров и ноутбуков, обслуживание смартфонов, разработка сайтов, Telegram-ботов и Mini Apps. Пишите в Telegram или Max.">
 <meta property="og:type" content="website">
@@ -30,6 +40,8 @@
   --md-on-primary:#000;
   --md-secondary-container:#232323;
   --md-on-secondary-container:#fff;
+  --glow-color:rgba(255,255,255,.28);
+  --glow-op:.4;
 
   /* state layers: hover 8%, focus 10%, pressed 10% */
   --state-hover:.08;
@@ -55,10 +67,29 @@
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 
+:root[data-theme="light"]{
+  color-scheme:light;
+  --md-surface:#fff;
+  --md-surface-container-low:#f7f7f7;
+  --md-surface-container:#f2f2f2;
+  --md-surface-container-high:#e8e8e8;
+  --md-surface-container-highest:#dedede;
+  --md-on-surface:#000;
+  --md-on-surface-variant:#4a4a4a;
+  --md-on-surface-subtle:#6b6b6b;
+  --md-outline-variant:#d6d6d6;
+  --md-primary:#000;
+  --md-on-primary:#fff;
+  --md-secondary-container:#ebebeb;
+  --md-on-secondary-container:#000;
+  --glow-color:rgba(0,0,0,.18);
+  --glow-op:.14;
+}
+
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .btn,.item-head,.brand,.lede,.note{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 ::selection{background:transparent}
-html{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;height:100%;overflow:hidden;scroll-padding:16px;background:#000}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;height:100%;overflow:hidden;scroll-padding:16px;background:var(--md-surface)}
 body{
   margin:0;position:fixed;inset:0;overflow:hidden;
   background:var(--md-surface);color:var(--md-on-surface);
@@ -96,7 +127,27 @@ main::-webkit-scrollbar{display:none}
 /* свечение статично (размыто один раз), анимируется только прозрачность: один плавный подъём, без пульсаций */
 .mark .glow{filter:blur(7px);opacity:0;will-change:opacity;transform:translateZ(0);animation:glow-in 2.2s var(--standard) .5s forwards}
 @keyframes mark-in{from{opacity:0}to{opacity:1}}
-@keyframes glow-in{from{opacity:0}to{opacity:.4}}
+@keyframes glow-in{from{opacity:0}to{opacity:var(--glow-op)}}
+
+/* ===== переключатель темы ===== */
+.theme-toggle{
+  position:fixed;z-index:5;
+  top:calc(max(clamp(16px,5vh,48px),env(safe-area-inset-top)) + (clamp(32px,5.5vh,52px) - 40px)/2);
+  right:max(16px,calc(50vw - 220px + 16px));
+  width:40px;height:40px;padding:0;border:0;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:var(--md-secondary-container);color:var(--md-on-secondary-container);
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  transition:transform .2s var(--emphasized);
+}
+.theme-toggle:active{transform:scale(.92)}
+.theme-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--spatial)}
+.theme-toggle:active svg{transform:rotate(25deg)}
+.theme-toggle .ic-moon{display:none}
+:root[data-theme="light"] .theme-toggle .ic-sun{display:none}
+:root[data-theme="light"] .theme-toggle .ic-moon{display:block}
+/* плавная смена цветов на момент переключения */
+.theming,.theming *,.theming *::before,.theming *::after{transition:background-color .3s var(--standard),color .3s var(--standard),stroke .3s var(--standard),border-color .3s var(--standard),box-shadow .3s var(--standard)!important}
 
 /* ===== подзаголовок: Body Large ===== */
 .lede{margin:0 12px clamp(14px,3.5vh,28px);font-size:16px;line-height:24px;letter-spacing:.1px;text-wrap:balance;color:var(--md-on-surface-variant)}
@@ -150,7 +201,7 @@ main::-webkit-scrollbar{display:none}
 }
 .item-head:focus-visible{outline:3px solid var(--md-primary);outline-offset:-4px}
 .lead{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--md-surface-container-highest);display:grid;place-items:center;transition:background var(--acc) var(--emphasized),border-radius var(--acc) var(--emphasized)}
-.lead::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 16px rgba(255,255,255,.28);opacity:0;pointer-events:none;transition:opacity var(--acc) var(--emphasized)}
+.lead::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 16px var(--glow-color);opacity:0;pointer-events:none;transition:opacity var(--acc) var(--emphasized)}
 .item.open .lead{background:var(--md-primary);border-radius:var(--shape-m)}
 .item.open .lead::after{opacity:1}
 .lead svg{width:24px;height:24px;fill:none;stroke:var(--md-on-surface);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--acc) var(--emphasized)}
@@ -200,15 +251,19 @@ main::-webkit-scrollbar{display:none}
 @media (max-height:780px){.chips{display:none}.item-pad p{margin-bottom:0}}
 @media (prefers-reduced-motion:reduce){
   .in{animation:none;opacity:1;transform:none}
-  .btn,.btn svg,.item,.item-body,.item-pad,.chip,.chev,.lead,.lead::after,.list,.state::before{transition:none}
+  .btn,.btn svg,.item,.item-body,.item-pad,.chip,.chev,.lead,.lead::after,.list,.state::before,.theme-toggle,.theme-toggle svg{transition:none}
   .ripple{display:none}
   .btn svg{transform:none!important}
   .mark .shape{animation:none}
-  .mark .glow{animation:none;opacity:.4}
+  .mark .glow{animation:none;opacity:var(--glow-op)}
 }
 </style>
 </head>
 <body>
+<button class="theme-toggle state in" id="themeToggle" type="button" style="--i:1" aria-label="Сменить тему">
+  <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+  <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+</button>
 <main>
   <h1 class="brand" aria-label="6u6"><span class="mark"><svg class="glow" viewBox="0 0 683 243" aria-hidden="true"><use href="#mark"/></svg><svg class="shape" viewBox="0 0 683 243" aria-hidden="true"><g id="mark"><g id="six"><rect x="38" y="0" width="142" height="42" rx="21"/><rect x="0" y="38" width="42" height="76" rx="21"/><rect x="46" y="90" width="124" height="42" rx="21"/><rect x="0" y="124" width="42" height="81" rx="21"/><rect x="166" y="124" width="42" height="81" rx="21"/><rect x="36" y="201" width="144" height="42" rx="21"/></g><rect x="248" y="70" width="42" height="130" rx="21"/><rect x="380" y="70" width="42" height="130" rx="21"/><rect x="282" y="201" width="108" height="42" rx="21"/><use href="#six" x="475"/></g></svg></span></h1>
   <p class="lede in" style="--i:1">Опишите задачу, и&nbsp;я&nbsp;отвечу, что&nbsp;можно сделать.</p>
@@ -371,6 +426,29 @@ main::-webkit-scrollbar{display:none}
       wtimer=setTimeout(function(){wback(600,'cubic-bezier(.22,1,.36,1)')},110);
     },{passive:false});
   }
+
+  // смена темы
+  (function(){
+    var root=document.documentElement,btn=document.getElementById('themeToggle'),meta=document.querySelector('meta[name="theme-color"]'),tm=0;
+    var apply=function(t){
+      root.setAttribute('data-theme',t);
+      if(meta)meta.setAttribute('content',t==='light'?'#ffffff':'#000000');
+      btn.setAttribute('aria-label',t==='light'?'Включить тёмную тему':'Включить светлую тему');
+    };
+    apply(root.getAttribute('data-theme')||'dark');
+    btn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+      if(!reduce){root.classList.add('theming');clearTimeout(tm);tm=setTimeout(function(){root.classList.remove('theming')},350)}
+      apply(next);
+      try{localStorage.setItem('theme',next)}catch(e){}
+    });
+    // пока тема не выбрана вручную, следуем системной
+    var mq=matchMedia('(prefers-color-scheme: light)'),onSys=function(e){
+      var saved;try{saved=localStorage.getItem('theme')}catch(x){}
+      if(!saved)apply(e.matches?'light':'dark');
+    };
+    if(mq.addEventListener)mq.addEventListener('change',onSys);
+  })();
 
   // аккордеон
   var list=document.getElementById('list'),items=list.querySelectorAll('.item');
